@@ -31,6 +31,10 @@
 | 14 | Site v1 branch `claude/site-v1`: Hindi + English home (scam checker), 3 articles, EMI calculator, trust pages, sitemap | Owner ne "site create karo" kaha |
 | 15 | Pages `scripts/build.js` se bante hain; content `scripts/*.js` mein | Claude (PO) |
 
+| 16 | Phone par header ek line (logo + bhasha + ☰ Menu), footer chhota (sirf "sarkari nahi" line + zaroori links) | Claude (PO, Owner ne faisla saunpa) |
+| 17 | Dev preview: Claude artifact `88d92f58-b308-4909-8f93-fb716f698fd9` (https://claude.ai/artifact/Hu7xnRC2vRQ7HdxpbRfTKn), Owner ko private. `node scripts/build.js --preview` → `dist-preview/` → publish_files isi slug par | Claude (PO) |
+| 18 | Scheduled tasks site live hone (Cloudflare + main merge) ke baad hi. Usse pehle roz ke PR ka koi fayda nahi | Claude (PO) |
+
 ## Owner se jankari baaki (site par TODO)
 - [ ] Contact email (abhi contact page par "jald joda jaayega" likha hai)
 - [ ] About page ke liye Owner ka naam/parichay (jitna Owner dena chahe)

@@ -29,13 +29,19 @@ img,svg{max-width:100%}
 
 /* header */
 .stripe{height:10px;background:repeating-linear-gradient(-45deg,var(--black) 0 14px,var(--y) 14px 28px)}
-.top{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;padding:12px max(5vw,16px);border-bottom:1px solid var(--line)}
-.logo{display:flex;align-items:center;gap:10px;font:800 23px "Baloo 2",sans-serif;text-decoration:none;color:var(--ink)}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
+.logo{display:flex;align-items:center;gap:10px;font:800 23px "Baloo 2",sans-serif;text-decoration:none;color:var(--ink);white-space:nowrap}
 .logo svg{width:32px;height:32px;flex:none}
-.nav{display:flex;flex-wrap:wrap;gap:2px 16px;margin-left:auto;align-items:center}
+.top-right{display:flex;gap:6px;align-items:center;margin-left:auto}
+.menu-btn{gap:6px;min-height:40px}
+.nav{display:flex;flex-wrap:wrap;gap:2px 16px;align-items:center}
 .nav a{color:var(--ink);text-decoration:none;font-weight:600;padding:8px 0}
 .nav a:hover,.nav a[aria-current]{color:var(--red)}
 .tools-bar{display:flex;gap:6px;align-items:center}
+/* Laptop: sab ek line mein, menu button chhupa */
+@media(min-width:861px){.top{flex-wrap:nowrap}.top-right{order:3;margin-left:0}.top .menu-btn{display:none}.nav{margin-left:auto}}
+/* Phone/tablet: logo + English + Menu ek line; menu khulne par links neeche (JS na chale toh links dikhte rahein) */
+@media(max-width:860px){.js .nav{display:none}.js .nav.open{display:flex}.nav{flex-direction:column;align-items:stretch;width:100%;gap:0;padding:4px 0 8px}.nav a{padding:12px 4px;border-top:1px solid var(--line);font-size:18px}.nav .tools-bar{padding-top:12px;border-top:1px solid var(--line)}}
 .chip-btn{font:700 14px Mukta,sans-serif;min-height:36px;min-width:36px;padding:2px 10px;border-radius:8px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
 .chip-btn:hover{border-color:var(--ink)}
 
@@ -135,11 +141,12 @@ th:first-child,td:first-child{text-align:left}
 .choose .btn{font-size:20px;min-width:180px}
 
 /* footer */
-footer{border-top:1px solid var(--line);font-size:15px;color:var(--soft);padding:24px max(5vw,16px) 40px}
-footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--soft);padding:16px max(5vw,16px) 28px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:4px 28px;justify-content:space-between;align-items:center}
+footer p{margin:0}
 footer nav{display:flex;flex-wrap:wrap;gap:4px 18px}
 footer a{color:var(--soft)}
 
 @media(max-width:860px){.checker,.help .wrap,.calc{grid-template-columns:minmax(0,1fr)}.ck-in{border-right:0;border-bottom:3px solid var(--black)}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.grid{grid-template-columns:minmax(0,1fr)}.nav{margin-left:0}.checker{box-shadow:5px 5px 0 var(--black)}table{font-size:13px}th,td{padding:6px 4px}}
+@media(max-width:560px){.grid{grid-template-columns:minmax(0,1fr)}.checker{box-shadow:5px 5px 0 var(--black)}table{font-size:13px}th,td{padding:6px 4px}}
 @media(prefers-reduced-motion:reduce){.meter i{transition:none}}

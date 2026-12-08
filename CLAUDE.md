@@ -95,6 +95,7 @@ PO hone ke baad bhi ye cheezein **sirf Owner** ki hain:
 - HTML pages haath se mat likho. Content `scripts/*.js` mein likho, phir `node scripts/build.js` chalao. Header, footer, SEO tags, hreflang, JSON-LD, help box aur `sitemap.xml` apne aap bante hain.
 - Build ke baad bani HTML files bhi commit karo (Cloudflare Pages par koi build step nahi, seedhe files serve hoti hain).
 - Har PR se pehle: `node tests/scam-rules.test.js` aur `node scripts/build.js` dono bina error ke chalein.
+- **Dev preview:** `node scripts/build.js --preview` → `dist-preview/` (git mein nahi). Ise Claude artifact `88d92f58-b308-4909-8f93-fb716f698fd9` par publish_files se republish karo (`mode: replace`), taaki Owner merge se pehle phone par dekh sake.
 
 **URL rules:**
 - Slug hamesha **English, chhota, hyphen wala:** `/hi/articles/digital-arrest-scam.html`, `/en/articles/digital-arrest-scam.html`

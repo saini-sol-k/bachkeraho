@@ -14,12 +14,33 @@ const LOGO = '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3 37 35H3
 const NAME = { hi: 'बचके रहो', en: 'Bachke Raho' };
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+/* `node scripts/build.js --preview` → dist-preview/ mein ek copy jisme saare andar ke links relative hain,
+   taaki site kisi bhi sub-path (dev preview) par chale. Production files repo root mein hi bante hain. */
+const PREVIEW = process.argv.includes('--preview');
+const OUT = PREVIEW ? path.join(ROOT, 'dist-preview') : ROOT;
+const relLinks = (rel, html) => {
+  const depth = rel.split('/').length - 1;
+  const up = depth ? '../'.repeat(depth) : './';
+  return html
+    .replace(/(href|src)="\/(?!\/)([^"#]*)(#[^"]*)?"/g, (m, attr, p, hash) => {
+      let target = p === '' || p.endsWith('/') ? p + 'index.html' : p;
+      return `${attr}="${up}${target}${hash || ''}"`;
+    })
+    .replace('<meta name="theme-color"', '<meta name="claude:search" content="Dev preview of a Hindi and English website about avoiding online fraud in India: a scam checker for SMS and WhatsApp messages, scam alert articles, what to do after a fraud (1930 helpline), an EMI calculator and trust pages. Yellow and black warning-sign style.">\n<meta name="theme-color"');
+};
 const write = (rel, html) => {
-  const f = path.join(ROOT, rel);
+  const f = path.join(OUT, rel);
   fs.mkdirSync(path.dirname(f), { recursive: true });
-  fs.writeFileSync(f, html);
+  fs.writeFileSync(f, PREVIEW && rel.endsWith('.html') ? relLinks(rel, html) : html);
   return rel;
 };
+if (PREVIEW) {
+  fs.rmSync(OUT, { recursive: true, force: true });
+  for (const f of fs.readdirSync(path.join(ROOT, 'assets'))) {
+    fs.mkdirSync(path.join(OUT, 'assets'), { recursive: true });
+    fs.copyFileSync(path.join(ROOT, 'assets', f), path.join(OUT, 'assets', f));
+  }
+}
 
 /* ---------- shared pieces ---------- */
 const UI = {
@@ -69,6 +90,7 @@ ${links.join('\n')}
 <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
 ${FONTS}
 <link rel="stylesheet" href="/assets/site.css">
+<script>document.documentElement.classList.add('js')</script>
 ${jsonld.map((j) => `<script type="application/ld+json">${JSON.stringify(j)}</script>`).join('\n')}
 </head>
 <body>`;
@@ -83,12 +105,17 @@ function header(lang, alt, current) {
     [`${p}/tools/emi-calculator.html`, u.emi, 'emi']
   ].map(([h, t, k]) => `<a href="${h}"${k === current ? ' aria-current="page"' : ''}>${t}</a>`).join('');
   const other = lang === 'hi' ? 'en' : 'hi';
+  const menu = lang === 'hi' ? 'मेन्यू' : 'Menu';
   return `<a class="skip" href="#main">${u.skip}</a>
 <div class="stripe"></div>
 <header class="top">
   <a class="logo" href="${p}/">${LOGO}${NAME[lang]}</a>
-  <nav class="nav" aria-label="${lang === 'hi' ? 'मुख्य मेन्यू' : 'Main menu'}">${nav}
-    <span class="tools-bar"><a class="chip-btn" href="${alt || '/' + other + '/'}" hreflang="${other}" lang="${other}" data-lang="${other}">${u.other}</a><button class="chip-btn" type="button" data-font="-1" aria-label="${u.smaller}">A−</button><button class="chip-btn" type="button" data-font="1" aria-label="${u.bigger}">A+</button></span>
+  <div class="top-right">
+    <a class="chip-btn" href="${alt || '/' + other + '/'}" hreflang="${other}" lang="${other}" data-lang="${other}">${u.other}</a>
+    <button class="chip-btn menu-btn" type="button" aria-expanded="false" aria-controls="site-nav"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>${menu}</button>
+  </div>
+  <nav class="nav" id="site-nav" aria-label="${lang === 'hi' ? 'मुख्य मेन्यू' : 'Main menu'}">${nav}
+    <span class="tools-bar"><button class="chip-btn" type="button" data-font="-1" aria-label="${u.smaller}">A−</button><button class="chip-btn" type="button" data-font="1" aria-label="${u.bigger}">A+</button></span>
   </nav>
 </header>`;
 }
@@ -97,7 +124,7 @@ function footer(lang) {
   const u = UI[lang];
   return `<footer>
   <div class="wrap">
-    <div><strong style="color:var(--ink)">${NAME[lang]}</strong>: ${u.foot}<br>${u.notgov}</div>
+    <p><strong style="color:var(--ink)">${NAME[lang]}</strong> · ${u.notgov}</p>
     <nav aria-label="${lang === 'hi' ? 'साइट की जानकारी' : 'Site information'}"><a href="/about.html">${u.about}</a><a href="/editorial-policy.html">${u.editorial}</a><a href="/contact.html">${u.contact}</a><a href="/privacy.html">${u.privacy}</a><a href="/disclaimer.html">${u.disclaimer}</a><a href="/affiliate-disclosure.html">${u.aff}</a></nav>
   </div>
 </footer>

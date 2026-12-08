@@ -18,6 +18,16 @@
     store.set('fs', sizes[si]); applySize();
   }));
 
+  /* Phone par menu khol/band */
+  const menuBtn = document.querySelector('.menu-btn');
+  const nav = $('site-nav');
+  if (menuBtn && nav) {
+    const setMenu = (open) => { nav.classList.toggle('open', open); menuBtn.setAttribute('aria-expanded', String(open)); };
+    menuBtn.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); menuBtn.focus(); } });
+    nav.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
+  }
+
   /* Chuni bhasha yaad rakho */
   document.querySelectorAll('[data-lang]').forEach((a) => a.addEventListener('click', () => store.set('lang', a.dataset.lang)));
 
