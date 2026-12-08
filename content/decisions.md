@@ -22,10 +22,21 @@
 - [ ] Naam final
 - [ ] Skills ko phases mein chalu karna (Phase 1: ~12 core skills; Phase 2: mahina 3–4; Phase 3: mahina 5+). Claude ka prastaav
 - [ ] Roz article ka samay (prastaav: subah ~6:45 IST)
-- [ ] GitHub repo banana aur files push karna
 - [ ] Scheduled tasks chalu karna
 
-## Ab tak bani cheezein
+## 2026-12-08: repo aur site v1
+| # | Faisla | Kisne |
+|---|---|---|
+| 13 | Repo: `saini-sol-k/bachkeraho` (public). Purane khaali repos (`bachkr-raho`, `backe-raho`) Owner delete karega | Owner |
+| 14 | Site v1 branch `claude/site-v1`: Hindi + English home (scam checker), 3 articles, EMI calculator, trust pages, sitemap | Owner ne "site create karo" kaha |
+| 15 | Pages `scripts/build.js` se bante hain; content `scripts/*.js` mein | Claude (PO) |
+
+## Owner se jankari baaki (site par TODO)
+- [ ] Contact email (abhi contact page par "jald joda jaayega" likha hai)
+- [ ] About page ke liye Owner ka naam/parichay (jitna Owner dena chahe)
+- [ ] Domain (abhi `bachkeraho.pages.dev` maan kar canonical/sitemap bane hain)
+
+## Ab tak bani cheezein (purani list, sample stage)
 - `index.html`: sample home page (scam checker, 1930 help, alerts, EMI calculator)
 - `assets/site.css`: articles ka style
 - `articles/digital-arrest-scam.html`: pehla article (Hindi)

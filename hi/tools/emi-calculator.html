@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EMI कैलकुलेटर: लोन की मासिक किश्त और कुल ब्याज | बचके रहो</title>
+<meta name="description" content="होम, कार या पर्सनल लोन की EMI, कुल ब्याज और साल-दर-साल बचा हुआ लोन तुरंत जानें। मुफ़्त, आसान हिंदी EMI कैलकुलेटर।">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://bachkeraho.pages.dev/hi/tools/emi-calculator.html">
+<link rel="alternate" hreflang="hi" href="https://bachkeraho.pages.dev/hi/tools/emi-calculator.html">
+<link rel="alternate" hreflang="en" href="https://bachkeraho.pages.dev/en/tools/emi-calculator.html">
+<link rel="alternate" hreflang="x-default" href="https://bachkeraho.pages.dev/en/tools/emi-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="EMI कैलकुलेटर: लोन की मासिक किश्त और कुल ब्याज | बचके रहो">
+<meta property="og:description" content="होम, कार या पर्सनल लोन की EMI, कुल ब्याज और साल-दर-साल बचा हुआ लोन तुरंत जानें। मुफ़्त, आसान हिंदी EMI कैलकुलेटर।">
+<meta property="og:url" content="https://bachkeraho.pages.dev/hi/tools/emi-calculator.html">
+<meta property="og:site_name" content="बचके रहो">
+<meta name="theme-color" content="#ffcf00">
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"EMI कैलकुलेटर: लोन लेने से पहले किश्त जानें","url":"https://bachkeraho.pages.dev/hi/tools/emi-calculator.html","applicationCategory":"FinanceApplication","operatingSystem":"Any","inLanguage":"hi","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"होम","item":"https://bachkeraho.pages.dev/hi/"},{"@type":"ListItem","position":2,"name":"टूल","item":"https://bachkeraho.pages.dev/hi/tools/emi-calculator.html"},{"@type":"ListItem","position":3,"name":"EMI कैलकुलेटर: लोन लेने से पहले किश्त जानें","item":"https://bachkeraho.pages.dev/hi/tools/emi-calculator.html"}]}</script>
+</head>
+<body><a class="skip" href="#main">सीधे मुख्य जानकारी पर जाएँ</a>
+<div class="stripe"></div>
+<header class="top">
+  <a class="logo" href="/hi/"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3 37 35H3Z" fill="#ffcf00" stroke="#151515" stroke-width="3" stroke-linejoin="round"/><rect x="18" y="14" width="4" height="11" rx="2" fill="#151515"/><circle cx="20" cy="29.5" r="2.3" fill="#151515"/></svg>बचके रहो</a>
+  <nav class="nav" aria-label="मुख्य मेन्यू"><a href="/hi/#check">स्कैम चेकर</a><a href="/hi/articles/what-to-do-after-cyber-fraud.html">फ्रॉड हो गया?</a><a href="/hi/articles/">सभी लेख</a><a href="/hi/tools/emi-calculator.html" aria-current="page">EMI कैलकुलेटर</a>
+    <span class="tools-bar"><a class="chip-btn" href="/en/tools/emi-calculator.html" hreflang="en" lang="en" data-lang="en">English</a><button class="chip-btn" type="button" data-font="-1" aria-label="अक्षर छोटे करें">A−</button><button class="chip-btn" type="button" data-font="1" aria-label="अक्षर बड़े करें">A+</button></span>
+  </nav>
+</header>
+<main id="main" class="band"><div class="wrap">
+<nav class="crumbs" aria-label="breadcrumb"><a href="/hi/">होम</a> › टूल</nav>
+<h1>EMI कैलकुलेटर: लोन लेने से पहले किश्त जानें</h1>
+<p>लोन की रकम, ब्याज दर और समय चुनें। हर महीने की किश्त, कुल ब्याज और साल-दर-साल का हिसाब तुरंत दिखेगा।</p>
+<div class="calc">
+  <div class="panel">
+    <div class="f"><label for="amt">लोन रकम <output id="amtO" for="amt"></output></label><input type="range" id="amt" min="50000" max="5000000" step="50000" value="500000"></div>
+    <div class="f"><label for="rate">ब्याज दर (सालाना) <output id="rateO" for="rate"></output></label><input type="range" id="rate" min="6" max="30" step="0.25" value="11"></div>
+    <div class="f"><label for="yrs">समय <output id="yrsO" for="yrs"></output></label><input type="range" id="yrs" min="1" max="30" step="1" value="5"></div>
+  </div>
+  <div class="panel" aria-live="polite">
+    <div class="note">हर महीने की EMI</div>
+    <div class="big-num" id="emi"></div>
+    <div class="split"><i id="pBar" style="background:var(--black)"></i><i id="iBar" style="background:var(--y)"></i></div>
+    <div class="legend"><span style="--c:var(--black)" id="pL" data-l="मूल रकम"></span><span style="--c:var(--y)" id="iL" data-l="ब्याज"></span></div>
+    <p>कुल चुकाना होगा: <strong id="totO"></strong></p>
+    <div class="aff"><h3>कम ब्याज पर लोन ढूँढ रहे हैं?</h3><p>लोन लेने से पहले अलग-अलग बैंकों की ब्याज दर और फ़ीस ज़रूर मिलाएँ। सिर्फ़ RBI में रजिस्टर्ड बैंक या NBFC से ही लोन लें।</p><small>किसी अनजान लोन ऐप या "बिना कागज़ तुरंत लोन" वाले मैसेज से बचें।</small></div>
+  </div>
+</div>
+<h2>साल-दर-साल हिसाब</h2>
+<div class="scroll"><table><thead><tr><th>साल</th><th>मूल रकम</th><th>ब्याज</th><th>बचा हुआ लोन</th></tr></thead><tbody id="sched"></tbody></table></div>
+<h2>EMI कैसे निकाली जाती है?</h2>
+<p>EMI = P × r × (1 + r)<sup>n</sup> ÷ ((1 + r)<sup>n</sup> − 1)</p>
+<ul><li><strong>P</strong> = लोन की रकम</li><li><strong>r</strong> = महीने की ब्याज दर (सालाना दर ÷ 12 ÷ 100)</li><li><strong>n</strong> = कुल महीने</li></ul>
+<p>उदाहरण: ₹5,00,000 का लोन, 11% सालाना ब्याज, 5 साल के लिए लें तो EMI लगभग ₹10,871 बनती है और कुल ब्याज लगभग ₹1,52,273।</p>
+<h2>ध्यान रखें</h2>
+<ul><li>ये अंदाज़ा है। बैंक की प्रोसेसिंग फ़ीस, बीमा और टैक्स इसमें शामिल नहीं हैं।</li><li>लोन का समय बढ़ाने से EMI घटती है, लेकिन कुल ब्याज बढ़ जाता है।</li><li>EMI आपकी महीने की कमाई के एक तिहाई से ज़्यादा न हो, तो बेहतर है।</li></ul>
+<div class="box warn"><strong>लोन ऐप फ्रॉड से सावधान:</strong> जो ऐप बिना जाँच तुरंत लोन दे और फिर आपकी कॉन्टैक्ट लिस्ट या फ़ोटो माँगे, उससे दूर रहें। ऐसा हो तो 1930 पर शिकायत करें।</div>
+</div></main>
+<footer>
+  <div class="wrap">
+    <div><strong style="color:var(--ink)">बचके रहो</strong>: ठगी से बचाव और पैसे की सही जानकारी, आसान हिंदी में।<br>हम कोई सरकारी वेबसाइट नहीं हैं। आधिकारिक शिकायत के लिए cybercrime.gov.in देखें।</div>
+    <nav aria-label="साइट की जानकारी"><a href="/about.html">हमारे बारे में</a><a href="/editorial-policy.html">हम जानकारी कैसे जाँचते हैं</a><a href="/contact.html">संपर्क</a><a href="/privacy.html">प्राइवेसी पॉलिसी</a><a href="/disclaimer.html">डिस्क्लेमर</a><a href="/affiliate-disclosure.html">एफ़िलिएट जानकारी</a></nav>
+  </div>
+</footer>
+<script src="/assets/scam-rules.js" defer></script>
+<script src="/assets/app.js" defer></script>
+</body>
+</html>

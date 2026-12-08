@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /scripts/
+Disallow: /tests/
+Disallow: /content/
+Disallow: /templates/
+
+Sitemap: https://bachkeraho.pages.dev/sitemap.xml

@@ -75,16 +75,26 @@ PO hone ke baad bhi ye cheezein **sirf Owner** ki hain:
 │   ├── site.css
 │   ├── scam-rules.js          → scam checker ke patterns (hi + en)
 │   └── img/                   → sirf apni banayi ya free-license images
-├── about.html, contact.html, privacy.html, disclaimer.html, affiliate-disclosure.html
+├── about.html, editorial-policy.html, contact.html, privacy.html, disclaimer.html, affiliate-disclosure.html, 404.html
 ├── sitemap.xml                → har naye article par update
-├── robots.txt
+├── robots.txt, _headers, _redirects   → Cloudflare Pages settings
 ├── ads.txt                    → AdSense approval ke baad
+├── scripts/
+│   ├── build.js               → saare HTML pages banata hai (`node scripts/build.js`)
+│   ├── articles.js            → saare articles ka content (hi + en) — naya article YAHAN jodo
+│   ├── home-text.js, emi-text.js, legal-text.js → baaki pages ka text
+├── tests/scam-rules.test.js   → scam checker ke tests (`node tests/scam-rules.test.js`)
 ├── content/
 │   ├── tracker.md             → topics ki list (idea → draft → live)
 │   ├── keywords.md            → target keywords aur unki position
 │   └── reports/               → weekly/monthly reports
 └── .claude/skills/            → neeche diye skills (har skill ki SKILL.md)
 ```
+
+**Pages kaise bante hain (zaroori):**
+- HTML pages haath se mat likho. Content `scripts/*.js` mein likho, phir `node scripts/build.js` chalao. Header, footer, SEO tags, hreflang, JSON-LD, help box aur `sitemap.xml` apne aap bante hain.
+- Build ke baad bani HTML files bhi commit karo (Cloudflare Pages par koi build step nahi, seedhe files serve hoti hain).
+- Har PR se pehle: `node tests/scam-rules.test.js` aur `node scripts/build.js` dono bina error ke chalein.
 
 **URL rules:**
 - Slug hamesha **English, chhota, hyphen wala:** `/hi/articles/digital-arrest-scam.html`, `/en/articles/digital-arrest-scam.html`
@@ -129,6 +139,7 @@ Har skill `.claude/skills/<naam>/SKILL.md` mein banegi. Neeche har skill ka kaam
 - **Bhasha:** aasan bolchaal wali Hindi (Hinglish shabd chalenge, jaise "OTP", "UPI", "link"). Chhote paragraph (2–4 line). Tone: **"ghabraiye mat, ye karein"**, darane wala nahi.
 - **Lambai:** 700–1,500 shabd. Zabardasti lamba mat karo.
 - **English version:** Hindi ka seedha translation nahi, natural English. Facts, numbers, steps, links bilkul same.
+- **Kahan likhna hai:** `scripts/articles.js` mein nayi entry (slug, published, updated, related, sources, `hi` aur `en`). `{{AD}}` = ad slot, `{{HELP}}` = 1930 help box. Phir `node scripts/build.js`.
 - **Back-translation check:** English ko wapas Hindi mein socho aur matlab milao.
 
 ### 4.3 `fact-check`: publish se pehle jaanch
@@ -908,7 +919,7 @@ Har page par ye 3 cheezein zaroor: **share button, WhatsApp channel join, relate
 
 - [ ] Naam final karo
 - [ ] Domain kharido (renewal price dekh ke)
-- [ ] GitHub par naya repo (private ya public): `bachke-raho`
+- [x] GitHub repo: `saini-sol-k/bachkeraho` (public, Claude GitHub App installed)
 - [ ] Cloudflare account → Pages → GitHub repo jodo → custom domain
 - [ ] Cloudflare Email Routing: `contact@DOMAIN` → aapka Gmail
 - [ ] Google Search Console + Bing Webmaster: site verify, sitemap submit

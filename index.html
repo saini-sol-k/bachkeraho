@@ -3,250 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>बचके रहो सैंपल साइट</title>
-<meta name="claude:search" content="A sample Hindi website about avoiding online fraud and keeping money safe. Visitors paste a suspicious SMS or WhatsApp message into a scam checker that lists warning signs, read what to do after a fraud (1930 helpline, cybercrime portal), browse scam alerts and use an EMI calculator. Styled like a yellow and black warning sign, with sample ad and affiliate slots showing how the site earns.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
-<style>
-/* VOICE everyday public-safety help, calm not scary
-   IDEA a roadside warning sign / police safety notice: yellow-black hazard, plain instructions
-   PICTURE the live Scam Checker: message in, red flags and a danger meter out
-   COLOUR white ground, black ink, sign yellow #ffcf00, danger red, safe green
-   TYPE Baloo 2 800 for headings + Mukta for text (both Devanagari)
-   LAYOUT laptop: title then checker split input | result; phone: stacked title, checker, result */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121110);--ink:light-dark(#151515,#f2efe6);--soft:light-dark(#5a5a5a,#b9b4a8);--line:light-dark(#e3e0d6,#2e2c28);--panel:light-dark(#faf8f1,#1b1a17);--y:#ffcf00;--red:light-dark(#c8201a,#ff6b5e);--green:light-dark(#0f7a43,#4ccf8a)}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Mukta,"Noto Sans Devanagari",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Baloo 2",Mukta,sans-serif;line-height:1.1;letter-spacing:-.01em;margin:0}
-h1{font-size:clamp(32px,5vw,50px);font-weight:800;text-wrap:balance}
-h2{font-size:clamp(26px,3.4vw,36px);font-weight:800}
-h3{font-size:20px;font-weight:600}
-a{color:inherit}
-.wrap{max-width:1240px;margin:0 auto}
-.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
-.stripe{height:12px;background:repeating-linear-gradient(-45deg,#151515 0 14px,var(--y) 14px 28px)}
-nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;padding:14px max(5vw,16px);border-bottom:1px solid var(--line)}
-.logo{display:flex;align-items:center;gap:10px;font:800 24px "Baloo 2",sans-serif;text-decoration:none}
-.logo svg{width:34px;height:34px;flex:none}
-.links{display:flex;flex-wrap:wrap;gap:4px 18px;margin-left:auto}
-.links a{text-decoration:none;font-weight:600;padding:8px 0}
-.links a:hover{color:var(--red)}
-.hero{background:var(--y);color:#151515}
-.hero p{max-width:62ch;margin:10px 0 0;font-size:18px}
-.checker{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:0;margin-top:26px;background:#fff;color:#151515;border:3px solid #151515;border-radius:14px;overflow:hidden;box-shadow:8px 8px 0 #151515}
-.in{padding:22px;border-right:3px solid #151515;display:flex;flex-direction:column;gap:12px}
-.in label{font-weight:700}
-textarea{width:100%;min-height:170px;font:16px/1.5 Mukta,sans-serif;padding:12px;border:2px solid #9a9a9a;border-radius:8px;resize:vertical;background:#fff;color:#151515}
-textarea:focus,button:focus-visible,input:focus{outline:3px solid var(--red);outline-offset:2px}
-.row{display:flex;flex-wrap:wrap;gap:8px}
-button{font:700 16px Mukta,sans-serif;min-height:44px;padding:8px 18px;border-radius:8px;border:2px solid #151515;cursor:pointer;background:#fff;color:#151515}
-button.go{background:#151515;color:var(--y)}
-button.go:hover{background:#333}
-.chip{min-height:38px;padding:4px 12px;font-size:14px;font-weight:600;border-color:#bbb}
-.out{padding:22px;display:flex;flex-direction:column;gap:12px;background:#fffdf3}
-.verdict{display:flex;align-items:center;gap:14px}
-.sign{width:74px;height:66px;flex:none}
-.vt{font:800 26px/1.1 "Baloo 2",sans-serif}
-.meter{height:14px;border-radius:7px;background:#ece8da;overflow:hidden}
-.meter i{display:block;height:100%;width:0;transition:width .5s ease}
-.flags{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.flags li{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:8px;background:#fff;border:1px solid #e5e0cc;font-size:16px;line-height:1.4}
-.flags b{flex:none;width:22px;height:22px;border-radius:50%;background:#c8201a;color:#fff;display:grid;place-items:center;font-size:14px;margin-top:1px}
-.small{font-size:14px;color:#555}
-.help{background:#151515;color:#f6f3ea}
-.help .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:start}
-.num{font:800 clamp(72px,12vw,132px)/.9 "Baloo 2",sans-serif;color:var(--y);margin:6px 0}
-.help a{color:var(--y)}
-.steps{list-style:none;margin:0;padding:0;display:grid;gap:14px;counter-reset:s}
-.steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start}
-.steps li::before{counter-increment:s;content:counter(s);width:44px;height:44px;border-radius:50%;background:var(--y);color:#151515;font:800 22px "Baloo 2",sans-serif;display:grid;place-items:center}
-.steps strong{display:block;font-size:18px}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
-.card{border:2px solid var(--line);border-radius:12px;padding:18px;background:var(--panel);display:flex;flex-direction:column;gap:8px}
-.tag{align-self:flex-start;font-size:13px;font-weight:700;padding:2px 10px;border-radius:20px;background:var(--y);color:#151515}
-.card p{margin:0;color:var(--soft);font-size:16px}
-.card a{font-weight:700;margin-top:auto;text-decoration:none;color:var(--red)}
-.ad{border:2px dashed var(--line);border-radius:10px;padding:18px;text-align:center;color:var(--soft);font-size:14px;margin-top:22px}
-.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:22px;align-items:start}
-.panel{border:2px solid var(--line);border-radius:12px;padding:20px;background:var(--panel)}
-.f{display:grid;gap:4px;margin-bottom:16px}
-.f label{font-weight:600;display:flex;justify-content:space-between;gap:10px}
-.f output{font-weight:700;white-space:nowrap}
-input[type=range]{width:100%;accent-color:#151515;height:30px}
-:root[data-theme=dark] input[type=range]{accent-color:var(--y)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) input[type=range]{accent-color:var(--y)}}
-.emi{font:800 clamp(40px,6vw,60px)/1 "Baloo 2",sans-serif;white-space:nowrap}
-.split{height:18px;border-radius:9px;overflow:hidden;display:flex;margin:14px 0 8px}
-.split i{display:block;height:100%}
-.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px}
-.legend span{display:flex;align-items:center;gap:6px;white-space:nowrap}
-.legend span::before{content:"";width:12px;height:12px;border-radius:3px;background:var(--c)}
-.aff{margin-top:16px;padding:16px;border-radius:10px;background:var(--y);color:#151515}
-.aff p{margin:4px 0 10px;font-size:15px}
-.aff button{background:#151515;color:#fff}
-footer{border-top:1px solid var(--line);font-size:15px;color:var(--soft)}
-footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between}
-footer nav{border:0;padding:0;gap:6px 18px}
-.note{background:var(--panel);border-bottom:1px solid var(--line);font-size:14px;text-align:center;padding:8px 16px;color:var(--soft)}
-@media(max-width:860px){.checker,.help .wrap,.calc{grid-template-columns:minmax(0,1fr)}.in{border-right:0;border-bottom:3px solid #151515}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.grid{grid-template-columns:minmax(0,1fr)}.links{margin-left:0}.checker{box-shadow:5px 5px 0 #151515}}
-@media(prefers-reduced-motion:reduce){.meter i{transition:none}}
-</style>
+<title>बचके रहो | Bachke Raho: ऑनलाइन फ्रॉड से बचाव</title>
+<meta name="description" content="ऑनलाइन फ्रॉड से बचने और पैसा सुरक्षित रखने की आसान जानकारी, हिंदी और English में। Plain-language help to avoid online fraud, in Hindi and English.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://bachkeraho.pages.dev/">
+<link rel="alternate" hreflang="hi" href="https://bachkeraho.pages.dev/hi/">
+<link rel="alternate" hreflang="en" href="https://bachkeraho.pages.dev/en/">
+<link rel="alternate" hreflang="x-default" href="https://bachkeraho.pages.dev/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="बचके रहो | Bachke Raho: ऑनलाइन फ्रॉड से बचाव">
+<meta property="og:description" content="ऑनलाइन फ्रॉड से बचने और पैसा सुरक्षित रखने की आसान जानकारी, हिंदी और English में। Plain-language help to avoid online fraud, in Hindi and English.">
+<meta property="og:url" content="https://bachkeraho.pages.dev/">
+<meta property="og:site_name" content="बचके रहो">
+<meta name="theme-color" content="#ffcf00">
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"बचके रहो (Bachke Raho)","url":"https://bachkeraho.pages.dev/","publisher":{"@type":"Organization","name":"बचके रहो (Bachke Raho)","url":"https://bachkeraho.pages.dev/","logo":"https://bachkeraho.pages.dev/assets/logo.svg"}}</script>
 </head>
 <body>
-<div class="note">यह एक सैंपल डिज़ाइन है: नाम, अलर्ट और विज्ञापन की जगहें उदाहरण के लिए हैं।</div>
 <div class="stripe"></div>
-<nav>
-  <a class="logo" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3 37 35H3Z" fill="#ffcf00" stroke="#151515" stroke-width="3" stroke-linejoin="round"/><rect x="18" y="14" width="4" height="11" rx="2" fill="#151515"/><circle cx="20" cy="29.5" r="2.3" fill="#151515"/></svg>बचके रहो</a>
-  <div class="links"><a href="#check">स्कैम चेकर</a><a href="#help">फ्रॉड हो गया?</a><a href="#alerts">नए अलर्ट</a><a href="#calc">पैसा कैलकुलेटर</a></div>
-</nav>
-
-<section class="hero band" id="top">
-  <div class="wrap" id="check">
-    <h1>ये मैसेज असली है या फ्रॉड? 10 सेकंड में जाँचें</h1>
-    <p>कोई भी SMS, WhatsApp मैसेज या लिंक नीचे डालें। हम बताएँगे इसमें ठगी के कौन-से निशान हैं। आपका मैसेज कहीं सेव नहीं होता।</p>
-    <div class="checker">
-      <div class="in">
-        <label for="msg">संदिग्ध मैसेज यहाँ पेस्ट करें</label>
-        <textarea id="msg">प्रिय ग्राहक, आपका बिजली कनेक्शन आज रात 9:30 बजे काट दिया जाएगा क्योंकि पिछला बिल अपडेट नहीं हुआ। तुरंत बिजली अधिकारी से 9876543210 पर संपर्क करें।</textarea>
-        <div class="row"><button class="go" id="go">जाँच करें</button><button id="clr">साफ़ करें</button></div>
-        <div class="small">उदाहरण आज़माएँ:</div>
-        <div class="row" id="samples"></div>
-      </div>
-      <div class="out" aria-live="polite">
-        <div class="verdict"><svg class="sign" viewBox="0 0 80 70" aria-hidden="true"><path id="tri" d="M40 4 76 66H4Z" fill="#c8201a" stroke="#151515" stroke-width="4" stroke-linejoin="round"/><rect x="36.5" y="24" width="7" height="24" rx="3.5" fill="#fff"/><circle cx="40" cy="56" r="4" fill="#fff"/></svg>
-          <div><div class="vt" id="vt">खतरा</div><div class="small" id="vs"></div></div></div>
-        <div class="meter"><i id="bar"></i></div>
-        <ul class="flags" id="flags"></ul>
-        <div class="small">ध्यान दें: यह टूल आम निशान पहचानता है, पक्की गारंटी नहीं देता। शक हो तो लिंक न खोलें, OTP न दें।</div>
-      </div>
-    </div>
+<main id="main" class="choose" style="min-height:80vh">
+  <div>
+    <div class="logo" style="justify-content:center;font-size:34px"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3 37 35H3Z" fill="#ffcf00" stroke="#151515" stroke-width="3" stroke-linejoin="round"/><rect x="18" y="14" width="4" height="11" rx="2" fill="#151515"/><circle cx="20" cy="29.5" r="2.3" fill="#151515"/></svg>बचके रहो</div>
+    <h1 style="font-size:clamp(26px,4vw,38px)">अपनी भाषा चुनें<br><span lang="en">Choose your language</span></h1>
+    <div class="row" id="lang-suggest"><a class="btn" href="/hi/" data-lang="hi">हिंदी</a><a class="btn" href="/en/" data-lang="en" lang="en">English</a></div>
+    <p class="note" style="margin-top:24px">ऑनलाइन फ्रॉड से बचाव की आसान जानकारी · <span lang="en">Plain-language help to avoid online fraud</span></p>
   </div>
-</section>
-
-<section class="help band" id="help">
-  <div class="wrap">
-    <div>
-      <h2>फ्रॉड हो गया? घबराइए मत, तुरंत कॉल करें</h2>
-      <div class="num">1930</div>
-      <p>राष्ट्रीय साइबर क्राइम हेल्पलाइन। जितनी जल्दी कॉल करेंगे, पैसा रुकने की उम्मीद उतनी ज़्यादा।</p>
-      <p>ऑनलाइन शिकायत: <a href="https://cybercrime.gov.in">cybercrime.gov.in</a></p>
-    </div>
-    <ol class="steps">
-      <li><div><strong>1930 पर कॉल करें</strong>ट्रांज़ैक्शन ID, तारीख, रकम और ठग का नंबर/UPI ID तैयार रखें।</div></li>
-      <li><div><strong>बैंक को बताएँ</strong>बैंक के ऑफ़िशियल कस्टमर केयर पर कॉल करके कार्ड, UPI या नेट बैंकिंग ब्लॉक करवाएँ।</div></li>
-      <li><div><strong>ऑनलाइन शिकायत दर्ज करें</strong>cybercrime.gov.in पर स्क्रीनशॉट और बैंक स्टेटमेंट के साथ शिकायत करें और शिकायत नंबर संभालकर रखें।</div></li>
-      <li><div><strong>पासवर्ड बदलें</strong>UPI PIN, नेट बैंकिंग और ईमेल का पासवर्ड बदलें। कोई अनजान ऐप (AnyDesk आदि) डाउनलोड किया हो तो हटा दें।</div></li>
-      <li><div><strong>नंबर रिपोर्ट करें</strong>संचार साथी पोर्टल के "चक्षु" फ़ीचर पर फ्रॉड कॉल या SMS की रिपोर्ट करें।</div></li>
-    </ol>
-  </div>
-</section>
-
-<section class="band" id="alerts">
-  <div class="wrap">
-    <h2>इन दिनों चल रहे फ्रॉड</h2>
-    <div class="grid" id="cards"></div>
-    <div class="ad">विज्ञापन की जगह (Google AdSense)</div>
-  </div>
-</section>
-
-<section class="band" id="calc" style="border-top:1px solid var(--line)">
-  <div class="wrap">
-    <h2>लोन लेने से पहले EMI जान लें</h2>
-    <div class="calc">
-      <div class="panel">
-        <div class="f"><label for="amt">लोन रकम <output id="amtO"></output></label><input type="range" id="amt" min="50000" max="5000000" step="50000" value="500000"></div>
-        <div class="f"><label for="rate">ब्याज दर (सालाना) <output id="rateO"></output></label><input type="range" id="rate" min="6" max="24" step="0.25" value="11"></div>
-        <div class="f"><label for="yrs">समय <output id="yrsO"></output></label><input type="range" id="yrs" min="1" max="30" step="1" value="5"></div>
-      </div>
-      <div class="panel">
-        <div class="small">हर महीने की EMI</div>
-        <div class="emi" id="emi"></div>
-        <div class="split"><i id="pBar" style="background:#151515"></i><i id="iBar" style="background:var(--y)"></i></div>
-        <div class="legend"><span style="--c:#151515" id="pL"></span><span style="--c:var(--y)" id="iL"></span></div>
-        <div class="aff"><h3>कम ब्याज पर लोन चाहिए?</h3><p>अलग-अलग बैंकों की ब्याज दरें एक जगह मिलाएँ। (एफ़िलिएट लिंक की जगह)</p><button>ब्याज दरें देखें</button></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<footer class="band">
-  <div class="wrap">
-    <div><strong style="color:var(--ink)">बचके रहो</strong>: ठगी से बचाव और पैसे की सही जानकारी, आसान हिंदी में।<br>हम कोई सरकारी वेबसाइट नहीं हैं। आधिकारिक जानकारी के लिए cybercrime.gov.in देखें।</div>
-    <nav><a href="#top">हमारे बारे में</a><a href="#top">संपर्क</a><a href="#top">प्राइवेसी पॉलिसी</a><a href="#top">डिस्क्लेमर</a></nav>
-  </div>
-</footer>
-
-<script>
-{
-const rules=[
- [/otp|ओटीपी|\bpin\b|पिन/i,'OTP या PIN माँगा जा रहा है। बैंक कभी OTP नहीं माँगता।',3],
- [/kyc|केवाईसी/i,'KYC अपडेट के नाम पर डराया जा रहा है।',2],
- [/https?:\/\/|www\.|bit\.ly|tinyurl|\.xyz|\.top/i,'मैसेज में लिंक है। अनजान लिंक न खोलें।',2],
- [/\.apk/i,'APK फ़ाइल है। इसे खोलने से फ़ोन हैक हो सकता है।',3],
- [/आज रात|तुरंत|turant|urgent|immediately|24 घंटे|24 hours|अभी/i,'जल्दबाज़ी का दबाव डाला जा रहा है।',2],
- [/बिजली|bijli|electricity/i,'बिजली काटने की धमकी, ये आम फ्रॉड है।',2],
- [/cbi|police|पुलिस|digital arrest|डिजिटल अरेस्ट|customs|कस्टम|ड्रग|narcotics/i,'पुलिस/CBI का नाम लिया गया है। कोई एजेंसी वीडियो कॉल पर गिरफ़्तार नहीं करती।',3],
- [/lottery|लॉटरी|prize|इनाम|जीत|you won|kbc/i,'इनाम या लॉटरी का लालच दिया जा रहा है।',2],
- [/part.?time|task|टास्क|घर बैठे|work from home|रोज़ कमाएँ|daily income/i,'आसान कमाई या टास्क का लालच।',2],
- [/block|ब्लॉक|बंद हो जाएगा|suspend|freeze/i,'अकाउंट बंद करने की धमकी।',2],
- [/refund|रिफंड|गलती से|by mistake|cashback/i,'रिफंड या "गलती से पैसा भेजा" वाली कहानी।',2],
- [/anydesk|teamviewer|quicksupport|screen ?share/i,'स्क्रीन शेयर ऐप डाउनलोड करवाया जा रहा है।',3],
- [/(?:^|\D)[6-9]\d{9}(?!\d)/,'किसी अनजान मोबाइल नंबर पर संपर्क करने को कहा गया है।',1]
-];
-const samples=[
- ['KYC मैसेज','Dear customer, your SBI account will be blocked today. Update KYC immediately: http://sbi-kyc-update.xyz'],
- ['डिजिटल अरेस्ट','मैं CBI से बोल रहा हूँ। आपके नाम के पार्सल में ड्रग मिला है। आप डिजिटल अरेस्ट में हैं, वीडियो कॉल पर रहें।'],
- ['टास्क जॉब','घर बैठे रोज़ कमाएँ ₹3000! बस YouTube वीडियो like करें। पार्ट टाइम task जॉब, अभी जुड़ें।'],
- ['सामान्य मैसेज','आपका ₹249 का रिचार्ज सफल रहा। वैलिडिटी 28 दिन।']
-];
-const $=id=>document.getElementById(id);
-const msg=$('msg'),flags=$('flags');
-$('samples').innerHTML=samples.map((s,i)=>`<button class="chip" data-i="${i}">${s[0]}</button>`).join('');
-const check=()=>{
-  const t=msg.value.trim();
-  const hit=t?rules.filter(r=>r[0].test(t)):[];
-  const score=hit.reduce((a,r)=>a+r[2],0);
-  let v,c,s;
-  if(!t){v='मैसेज डालें';c='#9a9a9a';s='ऊपर कोई मैसेज पेस्ट करें।'}
-  else if(score>=4){v='खतरा: ये फ्रॉड हो सकता है';c='#c8201a';s=hit.length+' चेतावनी के निशान मिले।'}
-  else if(score>0){v='सावधान रहें';c='#e08a00';s=hit.length+' संदिग्ध निशान मिला।'}
-  else{v='कोई बड़ा निशान नहीं मिला';c='#0f7a43';s='फिर भी अनजान लिंक या OTP से बचें।'}
-  $('vt').textContent=v;$('vt').style.color=c;$('vs').textContent=s;
-  $('tri').setAttribute('fill',c);
-  $('bar').style.width=Math.min(100,score*12)+'%';$('bar').style.background=c;
-  flags.innerHTML=hit.map(r=>`<li><b>!</b><span>${r[1]}</span></li>`).join('');
-};
-$('go').addEventListener('click',check);
-$('clr').addEventListener('click',()=>{msg.value='';check();msg.focus()});
-$('samples').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;msg.value=samples[b.dataset.i][1];check()});
-check();
-
-const alerts=[
- ['सबसे ज़्यादा','डिजिटल अरेस्ट','CBI या पुलिस बनकर वीडियो कॉल, फिर "केस खत्म करने" के लिए पैसे माँगना।'],
- ['UPI','"गलती से पैसा भेज दिया"','पहले छोटी रकम भेजकर, फिर वापस माँगने के बहाने बड़ा पैसा निकालना।'],
- ['SMS','बिजली कटने का मैसेज','आज रात कनेक्शन कटने की धमकी देकर फ़ोन पर ऐप डाउनलोड करवाना।'],
- ['नौकरी','टास्क / लाइक करके कमाई','शुरू में थोड़े पैसे देकर भरोसा जीतना, फिर "निवेश" के नाम पर ठगी।'],
- ['शेयर बाज़ार','फ़र्ज़ी ट्रेडिंग ऐप','WhatsApp ग्रुप में बड़े मुनाफ़े के स्क्रीनशॉट दिखाकर नकली ऐप में पैसा लगवाना।'],
- ['फ़ोन','शादी का कार्ड APK','शादी के न्योते के नाम पर APK फ़ाइल भेजकर फ़ोन हैक करना।']
-];
-$('cards').innerHTML=alerts.map(a=>`<article class="card"><span class="tag">${a[0]}</span><h3>${a[1]}</h3><p>${a[2]}</p><a href="#help">कैसे बचें, पूरा पढ़ें</a></article>`).join('');
-
-const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
-const calc=()=>{
-  const P=+$('amt').value,R=+$('rate').value,Y=+$('yrs').value,r=R/1200,n=Y*12;
-  const e=P*r*(1+r)**n/((1+r)**n-1),tot=e*n,int=tot-P;
-  $('amtO').textContent=inr(P);$('rateO').textContent=R+'%';$('yrsO').textContent=Y+' साल';
-  $('emi').textContent=inr(e);
-  $('pBar').style.width=(P/tot*100)+'%';$('iBar').style.width=(int/tot*100)+'%';
-  $('pL').textContent='मूल रकम '+inr(P);$('iL').textContent='कुल ब्याज '+inr(int);
-};
-['amt','rate','yrs'].forEach(id=>$(id).addEventListener('input',calc));
-calc();
-}
-</script>
+</main>
+<script src="/assets/app.js" defer></script>
 </body>
 </html>

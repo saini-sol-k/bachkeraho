@@ -1,0 +1,16 @@
+/assets/*
+  Cache-Control: public, max-age=604800
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+
+/scripts/*
+  X-Robots-Tag: noindex
+/content/*
+  X-Robots-Tag: noindex
+/tests/*
+  X-Robots-Tag: noindex
+/templates/*
+  X-Robots-Tag: noindex

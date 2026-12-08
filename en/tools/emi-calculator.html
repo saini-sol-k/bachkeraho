@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EMI calculator: monthly loan instalment and total interest</title>
+<meta name="description" content="Work out the EMI, total interest and year-by-year balance for a home, car or personal loan in rupees. Free and simple EMI calculator.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://bachkeraho.pages.dev/en/tools/emi-calculator.html">
+<link rel="alternate" hreflang="en" href="https://bachkeraho.pages.dev/en/tools/emi-calculator.html">
+<link rel="alternate" hreflang="hi" href="https://bachkeraho.pages.dev/hi/tools/emi-calculator.html">
+<link rel="alternate" hreflang="x-default" href="https://bachkeraho.pages.dev/en/tools/emi-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="EMI calculator: monthly loan instalment and total interest">
+<meta property="og:description" content="Work out the EMI, total interest and year-by-year balance for a home, car or personal loan in rupees. Free and simple EMI calculator.">
+<meta property="og:url" content="https://bachkeraho.pages.dev/en/tools/emi-calculator.html">
+<meta property="og:site_name" content="Bachke Raho">
+<meta name="theme-color" content="#ffcf00">
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"EMI calculator: know your instalment before you borrow","url":"https://bachkeraho.pages.dev/en/tools/emi-calculator.html","applicationCategory":"FinanceApplication","operatingSystem":"Any","inLanguage":"en","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://bachkeraho.pages.dev/en/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://bachkeraho.pages.dev/en/tools/emi-calculator.html"},{"@type":"ListItem","position":3,"name":"EMI calculator: know your instalment before you borrow","item":"https://bachkeraho.pages.dev/en/tools/emi-calculator.html"}]}</script>
+</head>
+<body><a class="skip" href="#main">Skip to main content</a>
+<div class="stripe"></div>
+<header class="top">
+  <a class="logo" href="/en/"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3 37 35H3Z" fill="#ffcf00" stroke="#151515" stroke-width="3" stroke-linejoin="round"/><rect x="18" y="14" width="4" height="11" rx="2" fill="#151515"/><circle cx="20" cy="29.5" r="2.3" fill="#151515"/></svg>Bachke Raho</a>
+  <nav class="nav" aria-label="Main menu"><a href="/en/#check">Scam checker</a><a href="/en/articles/what-to-do-after-cyber-fraud.html">Been scammed?</a><a href="/en/articles/">All articles</a><a href="/en/tools/emi-calculator.html" aria-current="page">EMI calculator</a>
+    <span class="tools-bar"><a class="chip-btn" href="/hi/tools/emi-calculator.html" hreflang="hi" lang="hi" data-lang="hi">हिंदी</a><button class="chip-btn" type="button" data-font="-1" aria-label="Smaller text">A−</button><button class="chip-btn" type="button" data-font="1" aria-label="Bigger text">A+</button></span>
+  </nav>
+</header>
+<main id="main" class="band"><div class="wrap">
+<nav class="crumbs" aria-label="breadcrumb"><a href="/en/">Home</a> › Tools</nav>
+<h1>EMI calculator: know your instalment before you borrow</h1>
+<p>Pick the loan amount, interest rate and tenure. Your monthly instalment, total interest and a year-by-year breakdown appear instantly.</p>
+<div class="calc">
+  <div class="panel">
+    <div class="f"><label for="amt">Loan amount <output id="amtO" for="amt"></output></label><input type="range" id="amt" min="50000" max="5000000" step="50000" value="500000"></div>
+    <div class="f"><label for="rate">Interest rate (yearly) <output id="rateO" for="rate"></output></label><input type="range" id="rate" min="6" max="30" step="0.25" value="11"></div>
+    <div class="f"><label for="yrs">Tenure <output id="yrsO" for="yrs"></output></label><input type="range" id="yrs" min="1" max="30" step="1" value="5"></div>
+  </div>
+  <div class="panel" aria-live="polite">
+    <div class="note">Monthly EMI</div>
+    <div class="big-num" id="emi"></div>
+    <div class="split"><i id="pBar" style="background:var(--black)"></i><i id="iBar" style="background:var(--y)"></i></div>
+    <div class="legend"><span style="--c:var(--black)" id="pL" data-l="Principal"></span><span style="--c:var(--y)" id="iL" data-l="Interest"></span></div>
+    <p>Total to repay: <strong id="totO"></strong></p>
+    <div class="aff"><h3>Looking for a cheaper loan?</h3><p>Before borrowing, compare interest rates and fees across banks. Borrow only from RBI-registered banks or NBFCs.</p><small>Avoid unknown loan apps and "instant loan, no documents" messages.</small></div>
+  </div>
+</div>
+<h2>Year-by-year breakdown</h2>
+<div class="scroll"><table><thead><tr><th>Year</th><th>Principal</th><th>Interest</th><th>Balance left</th></tr></thead><tbody id="sched"></tbody></table></div>
+<h2>How is EMI calculated?</h2>
+<p>EMI = P × r × (1 + r)<sup>n</sup> ÷ ((1 + r)<sup>n</sup> − 1)</p>
+<ul><li><strong>P</strong> = loan amount</li><li><strong>r</strong> = monthly interest rate (yearly rate ÷ 12 ÷ 100)</li><li><strong>n</strong> = number of months</li></ul>
+<p>Example: a ₹5,00,000 loan at 11% a year for 5 years has an EMI of about ₹10,871 and total interest of about ₹1,52,273.</p>
+<h2>Keep in mind</h2>
+<ul><li>This is an estimate. Processing fees, insurance and taxes are not included.</li><li>A longer tenure lowers the EMI but raises the total interest.</li><li>It is safer if your EMI stays under a third of your monthly income.</li></ul>
+<div class="box warn"><strong>Beware of loan app fraud:</strong> stay away from apps that lend instantly without checks and then ask for your contacts or photos. If this happens, report it on 1930.</div>
+</div></main>
+<footer>
+  <div class="wrap">
+    <div><strong style="color:var(--ink)">Bachke Raho</strong>: Plain-language help to avoid fraud and keep your money safe.<br>We are not a government website. For official complaints, visit cybercrime.gov.in.</div>
+    <nav aria-label="Site information"><a href="/about.html">About us</a><a href="/editorial-policy.html">How we check facts</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy policy</a><a href="/disclaimer.html">Disclaimer</a><a href="/affiliate-disclosure.html">Affiliate disclosure</a></nav>
+  </div>
+</footer>
+<script src="/assets/scam-rules.js" defer></script>
+<script src="/assets/app.js" defer></script>
+</body>
+</html>
