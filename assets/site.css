@@ -1,0 +1,31 @@
+/* Shared style for articles and info pages (home page keeps its own inline style) */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121110);--ink:light-dark(#151515,#f2efe6);--soft:light-dark(#5a5a5a,#b9b4a8);--line:light-dark(#e3e0d6,#2e2c28);--panel:light-dark(#faf8f1,#1b1a17);--y:#ffcf00;--red:light-dark(#c8201a,#ff6b5e)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Mukta,"Noto Sans Devanagari",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Mukta,sans-serif;line-height:1.15;margin:1.6em 0 .5em}
+h1{font-size:clamp(30px,5vw,44px);font-weight:800;margin-top:.4em}
+h2{font-size:clamp(23px,3vw,29px);font-weight:800}
+h3{font-size:20px}
+a{color:var(--red)}
+.stripe{height:12px;background:repeating-linear-gradient(-45deg,#151515 0 14px,var(--y) 14px 28px)}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;padding:14px max(5vw,16px);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;font:800 24px "Baloo 2",sans-serif;text-decoration:none;color:var(--ink)}
+.logo svg{width:34px;height:34px}
+.top .links{display:flex;flex-wrap:wrap;gap:4px 18px;margin-left:auto}
+.top .links a{color:var(--ink);text-decoration:none;font-weight:600;padding:8px 0}
+main{max-width:760px;margin:0 auto;padding:24px 16px 56px}
+.meta{color:var(--soft);font-size:15px}
+.box{border:2px solid var(--line);background:var(--panel);border-radius:12px;padding:14px 18px;margin:20px 0}
+.box.warn{border-color:var(--y);background:light-dark(#fff8d6,#2a2510)}
+.box.help{background:#151515;color:#f6f3ea;border-color:#151515}
+.box.help a{color:var(--y)}
+.box.help strong.big{display:block;font:800 48px/1 "Baloo 2",sans-serif;color:var(--y);margin:6px 0}
+ul,ol{padding-left:1.3em}
+li{margin:.3em 0}
+.ad{border:2px dashed var(--line);border-radius:10px;padding:18px;text-align:center;color:var(--soft);font-size:14px;margin:28px 0}
+.share{display:inline-block;background:#1f8f4e;color:#fff;text-decoration:none;font-weight:700;padding:10px 18px;border-radius:8px}
+details{border-bottom:1px solid var(--line);padding:10px 0}
+summary{font-weight:700;cursor:pointer}
+footer{border-top:1px solid var(--line);color:var(--soft);font-size:15px;padding:24px max(5vw,16px)}
+footer nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:8px}
+footer a{color:var(--soft)}
